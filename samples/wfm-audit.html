@@ -1,0 +1,136 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Historical Audit — WFM_ALL</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:#f6f8fb; color:#1c2536; margin:0; padding:24px; }
+  .wrap { max-width:1180px; margin:0 auto; background:#fff; border-radius:12px; box-shadow:0 4px 20px rgba(15,23,42,.08); padding:28px 32px; }
+  h1 { margin:0 0 6px 0; font-size:24px; color:#0f2942; }
+  h2 { margin:26px 0 10px 0; font-size:17px; color:#0f2942; border-bottom:2px solid #e2e8f0; padding-bottom:6px; }
+  .sub { color:#526075; font-size:13px; margin-bottom:18px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:12px; margin:16px 0 22px 0; }
+  .kpi { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px 14px; }
+  .kpi .lbl { font-size:11px; text-transform:uppercase; letter-spacing:.5px; color:#64748b; }
+  .kpi .val { font-size:21px; font-weight:700; color:#0f2942; margin-top:4px; }
+  table { border-collapse:collapse; width:100%; font-size:12.5px; margin-top:8px; }
+  th { background:#0f2942; color:#fff; text-align:left; padding:8px 10px; }
+  td { border-bottom:1px solid #e2e8f0; padding:7px 10px; }
+  tr:nth-child(even) td { background:#f8fafc; }
+  .badge-high { background:#fee2e2; color:#991b1b; padding:2px 8px; border-radius:12px; font-weight:600; font-size:11px; }
+  .badge-ok { background:#dcfce7; color:#166534; padding:2px 8px; border-radius:12px; font-weight:600; font-size:11px; }
+</style>
+</head>
+    <body><div class="wrap">
+      <h1>Historical Data Diagnostic Audit — WFM_ALL</h1>
+      <div class="sub">GSM / Telecom Carrier • Riyadh, Saudi Arabia • Generated 2026-12-28 06:42</div>
+      <div class="kpis"><div class="kpi"><div class="lbl">Days Audited</div><div class="val">91</div></div><div class="kpi"><div class="lbl">Total Intervals</div><div class="val">4,368</div></div><div class="kpi"><div class="lbl">Avg Daily Volume</div><div class="val">69,045</div></div><div class="kpi"><div class="lbl">Peak Day Volume</div><div class="val">99,062</div></div><div class="kpi"><div class="lbl">Peak 30m Interval</div><div class="val">13:00</div></div></div>
+      <h2>Day-of-Week Volume Pattern</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>DayOfWeek</th>
+      <th>Avg_Daily_Vol</th>
+      <th>Min_Vol</th>
+      <th>Max_Vol</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Friday</td>
+      <td>45358.6</td>
+      <td>37790.0</td>
+      <td>67564.0</td>
+    </tr>
+    <tr>
+      <td>Monday</td>
+      <td>78156.4</td>
+      <td>68989.0</td>
+      <td>97902.0</td>
+    </tr>
+    <tr>
+      <td>Saturday</td>
+      <td>55770.8</td>
+      <td>47796.0</td>
+      <td>71925.0</td>
+    </tr>
+    <tr>
+      <td>Sunday</td>
+      <td>80158.2</td>
+      <td>70749.0</td>
+      <td>96170.0</td>
+    </tr>
+    <tr>
+      <td>Thursday</td>
+      <td>73507.2</td>
+      <td>59577.0</td>
+      <td>99062.0</td>
+    </tr>
+    <tr>
+      <td>Tuesday</td>
+      <td>77415.5</td>
+      <td>66905.0</td>
+      <td>94461.0</td>
+    </tr>
+    <tr>
+      <td>Wednesday</td>
+      <td>72945.5</td>
+      <td>46266.0</td>
+      <td>93464.0</td>
+    </tr>
+  </tbody>
+</table>
+      <h2>Top 12 Busiest 30-Minute Intervals</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Interval</th>
+      <th>Avg_Interval_Vol</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>13:00</td>
+      <td>2443.15</td>
+    </tr>
+    <tr>
+      <td>13:30</td>
+      <td>2408.13</td>
+    </tr>
+    <tr>
+      <td>14:00</td>
+      <td>2335.09</td>
+    </tr>
+    <tr>
+      <td>14:30</td>
+      <td>2228.25</td>
+    </tr>
+    <tr>
+      <td>16:30</td>
+      <td>2228.15</td>
+    </tr>
+    <tr>
+      <td>19:00</td>
+      <td>2175.90</td>
+    </tr>
+    <tr>
+      <td>12:30</td>
+      <td>2152.00</td>
+    </tr>
+    <tr>
+      <td>19:30</td>
+      <td>2146.37</td>
+    </tr>
+    <tr>
+      <td>17:00</td>
+      <td>2144.71</td>
+    </tr>
+    <tr>
+      <td>16:00</td>
+      <td>2138.38</td>
+    </tr>
+    <tr>
+      <td>15:00</td>
+      <td>2074.22</td>
+    </tr>
+    <tr>
+      <td>18:30</td>
+      <td>2047.31</td>
+    </tr>
+  </tbody>
+</table>
+    </div></body></html>
