@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>B2B Mobile Catalog &amp; WhatsApp RFQ Preview</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+    :root {
+      --bg: #09090b;
+      --surface: #121216;
+      --surface-2: #18181d;
+      --border: #27272a;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #dc2626;
+      --accent-soft: rgba(220, 38, 38, 0.16);
+      --accent-border: rgba(220, 38, 38, 0.42);
+      --accent-grad-end: #991b1b;
+      --wa: #059669;
+      --wa-hover: #10b981;
+      --gold: #fbbf24;
+      --gold-bg: rgba(245, 158, 11, 0.12);
+      --gold-border: rgba(245, 158, 11, 0.34);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[dir="rtl"] body { font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif; }
+    html[dir="ltr"] body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* Sticky Mobile Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 9, 11, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(39, 39, 42, 0.9);
+      padding: 10px 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-grad-end));
+      color: #fff;
+      box-shadow: 0 6px 16px var(--accent-soft);
+    }
+    .brand-text { min-width: 0; }
+    .brand-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+    .brand-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-lang {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid #3f3f46;
+      background: #18181b;
+      color: #e4e4e7;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-rfq {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: none;
+      background: var(--wa);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
+    }
+    .rfq-badge {
+      background: rgba(9, 9, 11, 0.72);
+      color: #34d399;
+      font-size: 10.5px;
+      font-weight: 800;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 18px 0 16px;
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(ellipse 90% 60% at 80% 0%, var(--accent-soft), transparent 65%),
+        radial-gradient(ellipse 70% 50% at 15% 100%, rgba(5, 150, 105, 0.11), transparent 70%),
+        linear-gradient(180deg, #0d0d11 0%, #09090b 100%);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    .hero > .container { position: relative; z-index: 1; }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      color: #fde68a;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      max-width: 100%;
+    }
+    .rating-pill span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.3;
+      color: #ffffff;
+      margin-bottom: 8px;
+      letter-spacing: -0.015em;
+    }
+    html[dir="ltr"] .hero-title {
+      font-size: 23px;
+      line-height: 1.22;
+    }
+    .hero-desc {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #d4d4d8;
+      margin-bottom: 14px;
+    }
+
+    /* Instant Search Bar */
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: #141418;
+      border: 1px solid #3f3f46;
+      border-radius: 12px;
+      padding: 0 12px;
+      height: 44px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    .search-icon {
+      color: var(--muted);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+    .search-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-family: inherit;
+      font-size: 12.5px;
+      padding: 0 10px;
+    }
+    .search-input::placeholder { color: #71717a; }
+    .search-chip {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* CTAs */
+    .cta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .btn {
+      height: 42px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-grad-end));
+      color: #fff;
+      box-shadow: 0 8px 20px var(--accent-soft);
+    }
+    .btn-wa {
+      background: var(--wa);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.3);
+    }
+    .btn-maps {
+      width: 100%;
+      height: 36px;
+      background: #141418;
+      border: 1px solid #3f3f46;
+      color: #e4e4e7;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    /* 2x2 Trust Metrics Strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .metric-card {
+      background: rgba(24, 24, 29, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+    }
+    .metric-val {
+      font-size: 15px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .metric-lbl {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Featured Catalog Section */
+    .catalog {
+      padding: 16px 0 28px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .sec-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .sec-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .sku-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .sku-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .sku-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .sku-code {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .sku-stock {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #34d399;
+    }
+    .sku-visual {
+      height: 58px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #1c1c22, #121216);
+      border: 1px solid #27272a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+    .sku-name {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #f4f4f5;
+      line-height: 1.3;
+      min-height: 30px;
+    }
+    .sku-meta {
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .btn-add {
+      margin-top: auto;
+      height: 32px;
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: rgba(5, 150, 105, 0.14);
+      color: #6ee7b7;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-add.added {
+      background: var(--wa);
+      border-color: var(--wa);
+      color: #fff;
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 10px;
+      color: #71717a;
+      border-top: 1px solid #1f1f24;
+      padding-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-icon" id="brandIcon"></div>
+        <div class="brand-text">
+          <div class="brand-name" id="navName">Business Catalog</div>
+          <div class="brand-sub" id="navSub">City • B2B Store</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-lang" id="btnLang" type="button">EN</button>
+        <button class="btn-rfq" id="btnOpenRfq" type="button">
+          <span id="navRfqLabel">تسعير</span>
+          <span class="rfq-badge" id="rfqCount">3</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="rating-pill" id="ratingPill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="#fbbf24" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span id="ratingText">Google Maps Verified</span>
+      </div>
+
+      <h1 class="hero-title" id="heroHeadline"></h1>
+      <p class="hero-desc" id="heroDesc"></p>
+
+      <div class="search-wrap">
+        <span class="search-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input class="search-input" id="searchInput" type="text" />
+        <span class="search-chip" id="searchChip">SKU</span>
+      </div>
+
+      <div class="cta-row">
+        <a href="#catalog" class="btn btn-primary" id="ctaCatalog">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+          <span id="ctaCatalogText"></span>
+        </a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa" id="ctaWa">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span id="ctaWaText"></span>
+        </a>
+      </div>
+
+      <a href="#catalog" class="btn btn-maps" id="ctaMaps">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span id="ctaMapsText"></span>
+      </a>
+
+      <div class="metrics-grid" id="metricsGrid"></div>
+    </div>
+  </section>
+
+  <section class="catalog" id="catalog">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title" id="secTitle"></h2>
+        <span class="sec-tag" id="secTag"></span>
+      </div>
+      <div class="sku-grid" id="skuGrid"></div>
+      <div class="footer-note" id="footerNote"></div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const qs = new URLSearchParams(window.location.search);
+      const name = (qs.get('name') || 'GCC B2B Supply').trim();
+      const niche = (qs.get('niche') || 'B2B Store').trim();
+      const city = (qs.get('city') || 'Dammam').trim();
+      const wa = (qs.get('wa') || '').replace(/\D+/g, '');
+      const rating = (qs.get('rating') || '4.6').trim();
+      const reviews = (qs.get('reviews') || '50+').trim();
+      let lang = (qs.get('lang') || 'ar').toLowerCase() === 'en' ? 'en' : 'ar';
+
+      const ICONS = {
+        auto: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg>',
+        plumbing: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h12a4 4 0 0 1 4 4v7"/><path d="M3 14h10a2 2 0 0 1 2 2v5"/><path d="M9 6h6"/><path d="M12 6v4"/></svg>',
+        hardware: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+        default: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>'
+      };
+
+      const THEMES = {
+        auto: {
+          accent: '#dc2626',
+          accentEnd: '#991b1b',
+          accentSoft: 'rgba(220, 38, 38, 0.20)',
+          accentBorder: 'rgba(220, 38, 38, 0.45)',
+          icon: ICONS.auto,
+          ar: {
+            nicheLabel: 'قطع غيار سيارات',
+            headline: `كتالوج ${name} الذكي لقطع الغيار`,
+            desc: 'ابحث برقم القطعة أو الموديل، أضف الأصناف لسلة التسعير، وأرسل طلبك مباشرة على الواتساب لسرعة التجهيز.',
+            searchPlaceholder: 'ابحث برقم القطعة أو الموديل (مثال: OEM-441)...',
+            searchChip: 'OEM',
+            secTitle: 'الأصناف الأكثر طلباً',
+            secTag: 'متوفر للتوريد الفوري',
+            skus: [
+              { code: 'BRK-402', ar: 'طقم فحمات فرامل سيراميك أصلي', unit: 'طقم أمامي / خلفي' },
+              { code: 'FLT-118', ar: 'بكج فلاتر زيت وهواء OEM', unit: 'متوفر لجميع الموديلات' },
+              { code: 'BAT-80A', ar: 'بطارية AGM 80Ah عالية التحمل', unit: 'ضمان معتمد' },
+              { code: 'SPK-004', ar: 'طقم بواجي إيريديوم أصلي (4 حبات)', unit: 'جملة ومفرق' }
+            ]
+          },
+          en: {
+            nicheLabel: 'Auto Spare Parts',
+            headline: `${name} — Digital Parts Catalog`,
+            desc: 'Search by OEM part number or vehicle model, add items to your RFQ cart, and request instant pricing on WhatsApp.',
+            searchPlaceholder: 'Search by Part # or Category (e.g. OEM-441)...',
+            searchChip: 'OEM',
+            secTitle: 'Featured Fast-Moving SKUs',
+            secTag: 'In Stock • Same-Day',
+            skus: [
+              { code: 'BRK-402', en: 'Ceramic Brake Pads Set (OEM Spec)', unit: 'Front & Rear' },
+              { code: 'FLT-118', en: 'OEM Oil & Air Filter Service Kit', unit: 'All Major Models' },
+              { code: 'BAT-80A', en: 'Heavy-Duty AGM 80Ah Battery', unit: 'Warranty Included' },
+              { code: 'SPK-004', en: 'Genuine Iridium Spark Plug Pack', unit: 'B2B & Retail' }
+            ]
+          }
+        },
+        plumbing: {
+          accent: '#ea580c',
+          accentEnd: '#9a3412',
+          accentSoft: 'rgba(234, 88, 12, 0.20)',
+          accentBorder: 'rgba(234, 88, 12, 0.45)',
+          icon: ICONS.plumbing,
+          ar: {
+            nicheLabel: 'مواد بناء وسباكة',
+            headline: `كتالوج ${name} للسباكة ومواد البناء`,
+            desc: 'تصفح المواسير والمحابس ومواد البناء بالمقاس، واجمع طلبية المشروع في رسالة واتساب واحدة لتسعير فوري.',
+            searchPlaceholder: 'ابحث بالمقاس أو الصنف (مثال: PPR-32)...',
+            searchChip: 'SPEC',
+            secTitle: 'الأصناف الأكثر طلباً للمشاريع',
+            secTag: 'توريد جملة ومشاريع',
+            skus: [
+              { code: 'PPR-032', ar: 'مواسير ووصلات PPR حرارية معتمدة', unit: 'مقاسات 20–110 مم' },
+              { code: 'MXR-205', ar: 'طقم خلاطات تجارية ستانلس ستيل', unit: 'ضغط عالٍ' },
+              { code: 'WPM-020', ar: 'عازل مائي أكريليك درام 20 لتر', unit: 'للمقاولين والأفراد' },
+              { code: 'VLV-050', ar: 'محبس بوابة نحاسي ثقيل 2 بوصة', unit: 'جاهز للتسليم' }
+            ]
+          },
+          en: {
+            nicheLabel: 'Plumbing & Building',
+            headline: `${name} — Supply & RFQ Catalog`,
+            desc: 'Filter pipes, valves, and building materials by spec, add to your project quote cart, and send straight to WhatsApp.',
+            searchPlaceholder: 'Search by Size, Spec or SKU (e.g. PPR-32)...',
+            searchChip: 'SPEC',
+            secTitle: 'Top Project & Contractor SKUs',
+            secTag: 'Bulk & Site Delivery',
+            skus: [
+              { code: 'PPR-032', en: 'PPR Thermal Pipe & Fittings', unit: '20mm – 110mm' },
+              { code: 'MXR-205', en: 'Commercial Mixer Valve Set', unit: 'Heavy-Duty Brass' },
+              { code: 'WPM-020', en: 'Waterproofing Membrane 20L Drum', unit: 'Contractor Grade' },
+              { code: 'VLV-050', en: 'Heavy-Duty Brass Gate Valve', unit: 'Ready Stock' }
+            ]
+          }
+        },
+        hardware: {
+          accent: '#2563eb',
+          accentEnd: '#1e3a8a',
+          accentSoft: 'rgba(37, 99, 235, 0.22)',
+          accentBorder: 'rgba(59, 130, 246, 0.45)',
+          icon: ICONS.hardware,
+          ar: {
+            nicheLabel: 'كهرباء وأدوات ومعدات',
+            headline: `كتالوج ${name} للأدوات والكهرباء`,
+            desc: 'ابحث بكود المنتج أو المواصفة الفنية، وأرسل قائمة احتياجاتك للمعرض مباشرة عبر الواتساب لتسعير سريع.',
+            searchPlaceholder: 'ابحث برقم الموديل أو الصنف (مثال: LED-200)...',
+            searchChip: 'SKU',
+            secTitle: 'المنتجات الصناعية الأكثر مبيعاً',
+            secTag: 'جودة معتمدة',
+            skus: [
+              { code: 'DRL-18V', ar: 'دريل شحن صناعي بدون فحمات', unit: 'شامل بطاريتين' },
+              { code: 'LED-200', ar: 'كشاف LED خارجي IP66 بقوة 200W', unit: 'ضمان سنتين' },
+              { code: 'DBX-3PH', ar: 'قاطع توزيع كهربائي 3 فاز', unit: 'مطابق للمواصفات' },
+              { code: 'SCK-108', ar: 'شنطة عدد وحبوب برو 108 قطعة', unit: 'جملة ومفرق' }
+            ]
+          },
+          en: {
+            nicheLabel: 'Hardware & Electrical',
+            headline: `${name} — Hardware & Trade Catalog`,
+            desc: 'Search by SKU or rating, build a multi-item quote list, and get fast pricing directly on WhatsApp.',
+            searchPlaceholder: 'Search by SKU or Model (e.g. LED-200)...',
+            searchChip: 'SKU',
+            secTitle: 'Best-Selling Trade Equipment',
+            secTag: 'Certified Quality',
+            skus: [
+              { code: 'DRL-18V', en: 'Industrial Brushless Drill Kit', unit: '2x Batteries Incl.' },
+              { code: 'LED-200', en: 'IP66 LED Floodlight 200W', unit: '2-Year Warranty' },
+              { code: 'DBX-3PH', en: '3-Phase Distribution Breaker', unit: 'GCC Spec Ready' },
+              { code: 'SCK-108', en: 'Pro Fastener & Socket Set', unit: '108-Piece Case' }
+            ]
+          }
+        },
+        default: {
+          accent: '#059669',
+          accentEnd: '#065f46',
+          accentSoft: 'rgba(16, 185, 129, 0.20)',
+          accentBorder: 'rgba(16, 185, 129, 0.45)',
+          icon: ICONS.default,
+          ar: {
+            nicheLabel: 'توريدات جملة وتجزئة',
+            headline: `كتالوج ${name} للطلبات السريعة`,
+            desc: 'تصفح الأصناف المتوفرة، أضف طلباتك للسلة، وتواصل معنا على الواتساب لتسعير فوري وتجهيز الطلب.',
+            searchPlaceholder: 'ابحث باسم الصنف أو الكود...',
+            searchChip: 'RFQ',
+            secTitle: 'الأصناف الرئيسية المتوفرة',
+            secTag: 'تحديث يومي',
+            skus: [
+              { code: 'PRO-101', ar: 'عرض الجملة الأساسي — فئة A', unit: 'تسعير خاص للكميات' },
+              { code: 'PRO-204', ar: 'مجموعة التوريد السريع', unit: 'جاهز للشحن' },
+              { code: 'PRO-310', ar: 'صنف الأكثر مبيعاً للشركات', unit: 'متوفر بالمخزن' },
+              { code: 'PRO-415', ar: 'باقة المشاريع الدورية', unit: 'دعم مباشر' }
+            ]
+          },
+          en: {
+            nicheLabel: 'Wholesale & B2B',
+            headline: `${name} — Direct B2B Catalog`,
+            desc: 'Browse available stock, add items to your RFQ cart, and message us directly on WhatsApp for fast pricing.',
+            searchPlaceholder: 'Search by item name or SKU code...',
+            searchChip: 'RFQ',
+            secTitle: 'Key Stocked Categories',
+            secTag: 'Updated Daily',
+            skus: [
+              { code: 'PRO-101', en: 'Core Wholesale Line — Tier A', unit: 'Volume Discounts' },
+              { code: 'PRO-204', en: 'Express Dispatch Bundle', unit: 'Ready Stock' },
+              { code: 'PRO-310', en: 'Top Corporate Bestseller', unit: 'Available Now' },
+              { code: 'PRO-415', en: 'Recurring Project Supply', unit: 'Dedicated Desk' }
+            ]
+          }
+        }
+      };
+
+      function detectTheme(n) {
+        if (/auto|part|battery|tire|wheel|garage/i.test(n)) return THEMES.auto;
+        if (/plumb|sanitary|bathroom|building/i.test(n)) return THEMES.plumbing;
+        if (/hardware|electric|lighting|motor|tool/i.test(n)) return THEMES.hardware;
+        return THEMES.default;
+      }
+
+      const theme = detectTheme(niche);
+      const root = document.documentElement;
+      root.style.setProperty('--accent', theme.accent);
+      root.style.setProperty('--accent-grad-end', theme.accentEnd);
+      root.style.setProperty('--accent-soft', theme.accentSoft);
+      root.style.setProperty('--accent-border', theme.accentBorder);
+      document.getElementById('brandIcon').innerHTML = theme.icon;
+
+      let cart = ['0', '1', '2'];
+
+      function render() {
+        const isAr = lang === 'ar';
+        root.setAttribute('lang', lang);
+        root.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+        const t = theme[lang];
+
+        document.title = `${name} | ${city}`;
+        document.getElementById('navName').textContent = name;
+        document.getElementById('navSub').textContent = `${t.nicheLabel} • ${city}`;
+        document.getElementById('btnLang').textContent = isAr ? 'EN' : 'عربي';
+        document.getElementById('navRfqLabel').textContent = isAr ? 'طلب تسعير' : 'RFQ';
+        document.getElementById('rfqCount').textContent = String(cart.length);
+
+        document.getElementById('ratingText').textContent = isAr
+          ? `${rating} ★ من ${reviews} تقييم موثق على جوجل مابس — ${city}`
+          : `${rating} ★ • ${reviews} Verified Google Maps Reviews — ${city}`;
+
+        document.getElementById('heroHeadline').textContent = t.headline;
+        document.getElementById('heroDesc').textContent = t.desc;
+        document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+        document.getElementById('searchChip').textContent = t.searchChip;
+
+        document.getElementById('ctaCatalogText').textContent = isAr ? 'تصفح الكتالوج' : 'Browse Catalog';
+        document.getElementById('ctaWaText').textContent = isAr ? 'واتساب مباشر' : 'WhatsApp Direct';
+        document.getElementById('ctaMapsText').textContent = isAr ? `المعرض والموقع • ${city}` : `Showroom & Google Maps • ${city}`;
+
+        const waMsg = isAr
+          ? `السلام عليكم، أرغب في الاستفسار عن توفر وتسعير الأصناف في ${name}.`
+          : `Hi ${name}, I would like to request availability and pricing from your catalog.`;
+        document.getElementById('ctaWa').href = wa ? `https://wa.me/${wa}?text=${encodeURIComponent(waMsg)}` : '#catalog';
+
+        const metrics = isAr
+          ? [
+              { val: `${rating} ★`, lbl: `${reviews} تقييم جوجل مابس` },
+              { val: 'رد فوري واتساب', lbl: 'طلبات تسعير مباشرة' },
+              { val: 'جملة ومفرق', lbl: 'دعم الأفراد والشركات' },
+              { val: city, lbl: 'استلام وتوريد سريع' }
+            ]
+          : [
+              { val: `${rating} ★`, lbl: `${reviews} Google Maps Reviews` },
+              { val: 'Instant RFQ', lbl: 'Direct WhatsApp Quotes' },
+              { val: 'B2B & Retail', lbl: 'Trade & Bulk Pricing' },
+              { val: city, lbl: 'Fast Local Dispatch' }
+            ];
+
+        document.getElementById('metricsGrid').innerHTML = metrics.map(m =>
+          `<div class="metric-card"><div class="metric-val">${m.val}</div><div class="metric-lbl">${m.lbl}</div></div>`
+        ).join('');
+
+        document.getElementById('secTitle').textContent = t.secTitle;
+        document.getElementById('secTag').textContent = t.secTag;
+
+        document.getElementById('skuGrid').innerHTML = t.skus.map((s, idx) => {
+          const added = cart.includes(String(idx));
+          return `
+            <div class="sku-card">
+              <div class="sku-top">
+                <span class="sku-code">${s.code}</span>
+                <span class="sku-stock">${isAr ? '● متوفر' : '● Ready'}</span>
+              </div>
+              <div class="sku-visual">${theme.icon}</div>
+              <div class="sku-name">${isAr ? s.ar : s.en}</div>
+              <div class="sku-meta">${s.unit}</div>
+              <button type="button" class="btn-add ${added ? 'added' : ''}" data-idx="${idx}">
+                ${added ? (isAr ? '✓ مضاف للتسعير' : '✓ Added to RFQ') : (isAr ? '+ أضف للتسعير' : '+ Add to RFQ')}
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.btn-add').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = btn.getAttribute('data-idx');
+            if (cart.includes(idx)) cart = cart.filter(x => x !== idx);
+            else cart.push(idx);
+            render();
+          });
+        });
+
+        document.getElementById('footerNote').textContent = isAr
+          ? `نموذج عرض مبدئي مخصص لـ ${name} — ربط مباشر بجوجل مابس والواتساب خلال 48 ساعة`
+          : `Custom mobile preview built for ${name} — Live Google Maps & WhatsApp integration in 48h`;
+      }
+
+      document.getElementById('btnLang').addEventListener('click', () => {
+        lang = lang === 'ar' ? 'en' : 'ar';
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
