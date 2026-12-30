@@ -1,0 +1,733 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Optimized WFM Schedule Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:#f6f8fb; color:#1c2536; margin:0; padding:24px; }
+  .wrap { max-width:1180px; margin:0 auto; background:#fff; border-radius:12px; box-shadow:0 4px 20px rgba(15,23,42,.08); padding:28px 32px; }
+  h1 { margin:0 0 6px 0; font-size:24px; color:#0f2942; }
+  h2 { margin:26px 0 10px 0; font-size:17px; color:#0f2942; border-bottom:2px solid #e2e8f0; padding-bottom:6px; }
+  .sub { color:#526075; font-size:13px; margin-bottom:18px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:12px; margin:16px 0 22px 0; }
+  .kpi { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px 14px; }
+  .kpi .lbl { font-size:11px; text-transform:uppercase; letter-spacing:.5px; color:#64748b; }
+  .kpi .val { font-size:21px; font-weight:700; color:#0f2942; margin-top:4px; }
+  table { border-collapse:collapse; width:100%; font-size:12.5px; margin-top:8px; }
+  th { background:#0f2942; color:#fff; text-align:left; padding:8px 10px; }
+  td { border-bottom:1px solid #e2e8f0; padding:7px 10px; }
+  tr:nth-child(even) td { background:#f8fafc; }
+  .badge-high { background:#fee2e2; color:#991b1b; padding:2px 8px; border-radius:12px; font-weight:600; font-size:11px; }
+  .badge-ok { background:#dcfce7; color:#166534; padding:2px 8px; border-radius:12px; font-weight:600; font-size:11px; }
+</style>
+</head>
+    <body><div class="wrap">
+      <h1>Optimized Shift, Break & Leave Risk Report — WFM_ALL</h1>
+      <div class="sub"> •  • Solver: Optimization terminated successfully. (HiGHS Status 7: Optimal)</div>
+      <div class="kpis"><div class="kpi"><div class="lbl">Weighted SL%</div><div class="val">100.0%</div></div><div class="kpi"><div class="lbl">Avg ASA</div><div class="val">0.0s</div></div><div class="kpi"><div class="lbl">Avg Occupancy</div><div class="val">0.0%</div></div><div class="kpi"><div class="lbl">Shift Wish Match</div><div class="val">95.6%</div></div><div class="kpi"><div class="lbl">Day-Off Wish Match</div><div class="val">100.0%</div></div><div class="kpi"><div class="lbl">Breaks Optimized</div><div class="val">366</div></div></div>
+      <h2>Safe Annual Leave Advisor (By Day)</h2>
+      <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Date</th>
+      <th>Day</th>
+      <th>Scheduled_Agents</th>
+      <th>Requested_Leaves</th>
+      <th>Agent_Off_Wishes</th>
+      <th>Day_SL_pct</th>
+      <th>Min_Peak_Net_Delta</th>
+      <th>Safe_Extra_Leave_Quota</th>
+      <th>Leave_Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2026-12-29</td>
+      <td>Tue</td>
+      <td>18</td>
+      <td>1</td>
+      <td>4</td>
+      <td>100.0</td>
+      <td>0.0</td>
+      <td>0</td>
+      <td>TIGHT - NO EXTRA LEAVE</td>
+    </tr>
+    <tr>
+      <td>2026-12-30</td>
+      <td>Wed</td>
+      <td>21</td>
+      <td>0</td>
+      <td>3</td>
+      <td>100.0</td>
+      <td>0.0</td>
+      <td>0</td>
+      <td>TIGHT - NO EXTRA LEAVE</td>
+    </tr>
+    <tr>
+      <td>2026-12-31</td>
+      <td>Thu</td>
+      <td>21</td>
+      <td>2</td>
+      <td>2</td>
+      <td>100.0</td>
+      <td>0.0</td>
+      <td>0</td>
+      <td>TIGHT - NO EXTRA LEAVE</td>
+    </tr>
+    <tr>
+      <td>2027-01-01</td>
+      <td>Fri</td>
+      <td>11</td>
+      <td>0</td>
+      <td>14</td>
+      <td>100.0</td>
+      <td>0.0</td>
+      <td>0</td>
+      <td>TIGHT - NO EXTRA LEAVE</td>
+    </tr>
+    <tr>
+      <td>2027-01-02</td>
+      <td>Sat</td>
+      <td>9</td>
+      <td>0</td>
+      <td>16</td>
+      <td>100.0</td>
+      <td>0.0</td>
+      <td>0</td>
+      <td>TIGHT - NO EXTRA LEAVE</td>
+    </tr>
+    <tr>
+      <td>2027-01-03</td>
+      <td>Sun</td>
+      <td>20</td>
+      <td>0</td>
+      <td>4</td>
+      <td>100.0</td>
+      <td>0.0</td>
+      <td>0</td>
+      <td>TIGHT - NO EXTRA LEAVE</td>
+    </tr>
+    <tr>
+      <td>2027-01-04</td>
+      <td>Mon</td>
+      <td>22</td>
+      <td>0</td>
+      <td>1</td>
+      <td>100.0</td>
+      <td>0.0</td>
+      <td>0</td>
+      <td>TIGHT - NO EXTRA LEAVE</td>
+    </tr>
+  </tbody>
+</table>
+      <h2>SLA, Leave & Wish Conflict Risk Register</h2>
+      <p class="badge-ok">Zero high-severity SLA or compliance conflicts detected.</p>
+      <h2>Weekly Shift Roster</h2>
+      <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Day_Col</th>
+      <th>agent_id</th>
+      <th>agent_name</th>
+      <th>2026-12-29 (Tue)</th>
+      <th>2026-12-30 (Wed)</th>
+      <th>2026-12-31 (Thu)</th>
+      <th>2027-01-01 (Fri)</th>
+      <th>2027-01-02 (Sat)</th>
+      <th>2027-01-03 (Sun)</th>
+      <th>2027-01-04 (Mon)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th></th>
+      <td>AG-001</td>
+      <td>Agent 01</td>
+      <td>13:00-22:00</td>
+      <td>13:00-22:00</td>
+      <td>13:00-22:00</td>
+      <td>13:00-22:00</td>
+      <td>OFF</td>
+      <td>OFF</td>
+      <td>13:00-22:00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>AG-002</td>
+      <td>Agent 02</td>
+      <td>OFF</td>
+      <td>OFF</td>
+      <td>10:00-19:00</td>
+      <td>10:00-19:00</td>
+      <td>10:00-19:00</td>
+      <td>10:00-19:00</td>
+      <td>10:00-19:00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>AG-003</td>
+      <td>Agent 03</td>
+      <td>12:00-21:00</td>
+      <td>12:00-21:00</td>
+      <td>OFF</td>
+      <td>10:00-19:00</td>
+      <td>10:00-19:00</td>
+      <td>10:00-19:00</td>
+      <td>OFF</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>AG-004</td>
+      <td>Agent 04</td>
+      <td>13:00-22:00</td>
+      <td>13:00-22:00</td>
+      <td>13:00-22:00</td>
+      <td>OFF</td>
+      <td>OFF</td>
+      <td>13:00-22:00</td>
+      <td>13:00-22:00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>AG-005</td>
+      <td>Agent 05</td>
+      <td>10:00-19:00</td>
+      <td>10:00-19:00</td>
+      <td>LEAVE</td>
+      <td>OFF</td>
+      <td>10:00-19:00</td>
+      <td>10:00-19:00</td>
+      <td>OFF</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>AG-006</td>
+      <td>Agent 06</td>
+      <td>OFF</td>
+      <td>07:00-16:00</td>
+      <td>12:00-21:00</td>
+      <td>12:00-21:00</td>
+      <td>08:00-17:00</td>
+      <td>09:00-18:00</td>
+      <td>OFF</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>AG-007</td>
+      <td>Agent 07</td>
+      <td>13:00-22:00</td>
+      <td>13:00-22:00</td>
+      <td>13:00-22:00</td>
+      <td>OFF</td>
+      <td>OFF</td>
+      <td>13:00-22:00</td>
+      <td>13:00-22:00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>AG-008</td>
+      <td>Agent 08</td>
+      <td>OFF</td>
+      <td>OFF</td>
+      <td>08:00-17:00</td>
+      <td>08:00-17:00</td>
+      <td>08:00-17:00</td>
+      <td>08:00-17:00</td>
+      <td>08:00-17:00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>AG-009</td>
+      <td>Agent 09</td>
+      <td>15:00-00:00</td>
+      <td>15:00-00:00</td>
+      <td>15:00-00:00</td>
+      <td>OFF</td>
+      <td>OFF</td>
+      <td>13:00-22:00</td>
+      <td>13:00-22:00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>AG-010</td>
+      <td>Agent 10</td>
+      <td>13:00-22:00</td>
+      <td>09:00-18:00</td>
+      <td>08:00-17:00</td>
+      <td>08:00-17:00</td>
+      <td>OFF</td>
+      <td>OFF</td>
+      <td>09:00-18:00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>AG-011</td>
+      <td>Agent 11</td>
+      <td>08:00-17:00</td>
+      <td>08:00-17:00</td>
+      <td>08:00-17:00</td>
+      <td>OFF</td>
+      <td>OFF</td>
+      <td>08:00-17:00</td>
+      <td>08:00-17:00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>AG-012</td>
+      <td>Agent 12</td>
+      <td>12:00-21:00</td>
+      <td>12:00-21:00</td>
+      <td>12:00-21:00</td>
+      <td>OFF</td>
+      <td>OFF</td>
+      <td>12:00-21:00</td>
+      <td>10:00-19:00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>AG-013</td>
+      <td>Agent 13</td>
+      <td>07:00-16:00</td>
+      <td>08:00-17:00</td>
+      <td>07:00-16:00</td>
+      <td>OFF</td>
+      <td>OFF</td>
+      <td>08:00-17:00</td>
+      <td>07:00-16:00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>AG-014</td>
+      <td>Agent 14</td>
+      <td>OFF</td>
+      <td>OFF</td>
+      <td>LEAVE</td>
+      <td>08:00-17:00</td>
+      <td>08:00-17:00</td>
+      <td>08:00-17:00</td>
+      <td>08:00-17:00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>AG-015</td>
+      <td>Agent 15</td>
+      <td>10:00-19:00</td>
+      <td>09:00-18:00</td>
+      <td>09:00-18:00</td>
+      <td>OFF</td>
+      <td>OFF</td>
+      <td>07:00-16:00</td>
+      <td>09:00-18:00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>AG-016</td>
+      <td>Agent 16</td>
+      <td>13:00-22:00</td>
+      <td>13:00-22:00</td>
+      <td>13:00-22:00</td>
+      <td>13:00-22:00</td>
+      <td>OFF</td>
+      <td>OFF</td>
+      <td>13:00-22:00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>AG-017</td>
+      <td>Agent 17</td>
+      <td>13:00-22:00</td>
+      <td>13:00-22:00</td>
+      <td>13:00-22:00</td>
+      <td>OFF</td>
+      <td>OFF</td>
+      <td>13:00-22:00</td>
+      <td>13:00-22:00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>AG-018</td>
+      <td>Agent 18</td>
+      <td>07:00-16:00</td>
+      <td>09:00-18:00</td>
+      <td>08:00-17:00</td>
+      <td>OFF</td>
+      <td>OFF</td>
+      <td>07:00-16:00</td>
+      <td>07:00-16:00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>AG-019</td>
+      <td>Agent 19</td>
+      <td>07:00-16:00</td>
+      <td>09:00-18:00</td>
+      <td>09:00-18:00</td>
+      <td>OFF</td>
+      <td>OFF</td>
+      <td>09:00-18:00</td>
+      <td>07:00-16:00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>AG-020</td>
+      <td>Agent 20</td>
+      <td>OFF</td>
+      <td>OFF</td>
+      <td>15:00-00:00</td>
+      <td>15:00-00:00</td>
+      <td>13:00-22:00</td>
+      <td>14:00-23:00</td>
+      <td>13:00-22:00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>AG-021</td>
+      <td>Agent 21</td>
+      <td>10:00-19:00</td>
+      <td>10:00-19:00</td>
+      <td>10:00-19:00</td>
+      <td>OFF</td>
+      <td>OFF</td>
+      <td>10:00-19:00</td>
+      <td>10:00-19:00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>AG-022</td>
+      <td>Agent 22</td>
+      <td>LEAVE</td>
+      <td>08:00-17:00</td>
+      <td>08:00-17:00</td>
+      <td>OFF</td>
+      <td>OFF</td>
+      <td>08:00-17:00</td>
+      <td>08:00-17:00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>AG-023</td>
+      <td>Agent 23</td>
+      <td>10:00-19:00</td>
+      <td>07:00-16:00</td>
+      <td>09:00-18:00</td>
+      <td>09:00-18:00</td>
+      <td>OFF</td>
+      <td>OFF</td>
+      <td>08:00-17:00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>AG-024</td>
+      <td>Agent 24</td>
+      <td>12:00-21:00</td>
+      <td>11:00-20:00</td>
+      <td>OFF</td>
+      <td>OFF</td>
+      <td>12:00-21:00</td>
+      <td>11:00-20:00</td>
+      <td>11:00-20:00</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>AG-025</td>
+      <td>Agent 25</td>
+      <td>OFF</td>
+      <td>08:00-17:00</td>
+      <td>08:00-17:00</td>
+      <td>09:00-18:00</td>
+      <td>08:00-17:00</td>
+      <td>OFF</td>
+      <td>08:00-17:00</td>
+    </tr>
+  </tbody>
+</table>
+      <h2>Agent Wish Satisfaction Scorecard</h2>
+      <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>agent_id</th>
+      <th>agent_name</th>
+      <th>gender</th>
+      <th>last_shift</th>
+      <th>preferred_shift</th>
+      <th>preferred_days_off</th>
+      <th>days_scheduled</th>
+      <th>shift_wish_pct</th>
+      <th>dayoff_wish_pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>AG-001</td>
+      <td>Agent 01</td>
+      <td>F</td>
+      <td>10:00-19:00</td>
+      <td>13:00</td>
+      <td>Sat, Sun</td>
+      <td>5</td>
+      <td>100.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>AG-002</td>
+      <td>Agent 02</td>
+      <td>M</td>
+      <td>OFF</td>
+      <td>10:00</td>
+      <td>Tue, Wed</td>
+      <td>5</td>
+      <td>100.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>AG-003</td>
+      <td>Agent 03</td>
+      <td>M</td>
+      <td>14:00-23:00</td>
+      <td>Midday</td>
+      <td></td>
+      <td>5</td>
+      <td>100.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>AG-004</td>
+      <td>Agent 04</td>
+      <td>F</td>
+      <td>OFF</td>
+      <td>Evening</td>
+      <td>Fri, Sat</td>
+      <td>5</td>
+      <td>100.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>AG-005</td>
+      <td>Agent 05</td>
+      <td>M</td>
+      <td>08:00-17:00</td>
+      <td>10:00</td>
+      <td>Thu, Fri</td>
+      <td>4</td>
+      <td>100.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>AG-006</td>
+      <td>Agent 06</td>
+      <td>F</td>
+      <td>10:00-19:00</td>
+      <td>Any</td>
+      <td>Mon, Tue</td>
+      <td>5</td>
+      <td>50.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>AG-007</td>
+      <td>Agent 07</td>
+      <td>F</td>
+      <td>08:00-17:00</td>
+      <td>Evening</td>
+      <td>Fri, Sat</td>
+      <td>5</td>
+      <td>100.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>AG-008</td>
+      <td>Agent 08</td>
+      <td>M</td>
+      <td>15:00-00:00</td>
+      <td>08:00</td>
+      <td></td>
+      <td>5</td>
+      <td>100.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>AG-009</td>
+      <td>Agent 09</td>
+      <td>M</td>
+      <td>10:00-19:00</td>
+      <td>Evening</td>
+      <td>Fri, Sat</td>
+      <td>5</td>
+      <td>100.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>AG-010</td>
+      <td>Agent 10</td>
+      <td>M</td>
+      <td>14:00-23:00</td>
+      <td>Morning</td>
+      <td>Sat, Sun</td>
+      <td>5</td>
+      <td>80.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>AG-011</td>
+      <td>Agent 11</td>
+      <td>M</td>
+      <td>OFF</td>
+      <td>08:00</td>
+      <td>Fri, Sat</td>
+      <td>5</td>
+      <td>100.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>AG-012</td>
+      <td>Agent 12</td>
+      <td>F</td>
+      <td>OFF</td>
+      <td>Midday</td>
+      <td>Fri, Sat</td>
+      <td>5</td>
+      <td>100.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>AG-013</td>
+      <td>Agent 13</td>
+      <td>F</td>
+      <td>08:00-17:00</td>
+      <td>Morning</td>
+      <td>Fri, Sat</td>
+      <td>5</td>
+      <td>100.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>AG-014</td>
+      <td>Agent 14</td>
+      <td>F</td>
+      <td>12:00-21:00</td>
+      <td>08:00</td>
+      <td>Tue, Wed</td>
+      <td>4</td>
+      <td>100.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>AG-015</td>
+      <td>Agent 15</td>
+      <td>M</td>
+      <td>14:00-23:00</td>
+      <td>Morning</td>
+      <td>Fri, Sat</td>
+      <td>5</td>
+      <td>80.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>AG-016</td>
+      <td>Agent 16</td>
+      <td>F</td>
+      <td>14:00-23:00</td>
+      <td>Evening</td>
+      <td>Sat, Sun</td>
+      <td>5</td>
+      <td>100.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>AG-017</td>
+      <td>Agent 17</td>
+      <td>F</td>
+      <td>14:00-23:00</td>
+      <td>Evening</td>
+      <td>Fri, Sat</td>
+      <td>5</td>
+      <td>100.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>AG-018</td>
+      <td>Agent 18</td>
+      <td>M</td>
+      <td>10:00-19:00</td>
+      <td>Morning</td>
+      <td>Fri, Sat</td>
+      <td>5</td>
+      <td>100.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>AG-019</td>
+      <td>Agent 19</td>
+      <td>F</td>
+      <td>08:00-17:00</td>
+      <td>Morning</td>
+      <td>Fri, Sat</td>
+      <td>5</td>
+      <td>100.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>AG-020</td>
+      <td>Agent 20</td>
+      <td>M</td>
+      <td>15:00-00:00</td>
+      <td>Evening</td>
+      <td>Tue, Wed</td>
+      <td>5</td>
+      <td>100.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>AG-021</td>
+      <td>Agent 21</td>
+      <td>F</td>
+      <td>10:00-19:00</td>
+      <td>10:00</td>
+      <td>Fri, Sat</td>
+      <td>5</td>
+      <td>100.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>AG-022</td>
+      <td>Agent 22</td>
+      <td>M</td>
+      <td>08:00-17:00</td>
+      <td>08:00</td>
+      <td>Fri, Sat</td>
+      <td>4</td>
+      <td>100.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>AG-023</td>
+      <td>Agent 23</td>
+      <td>M</td>
+      <td>14:00-23:00</td>
+      <td>Morning</td>
+      <td>Sat, Sun</td>
+      <td>5</td>
+      <td>80.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>AG-024</td>
+      <td>Agent 24</td>
+      <td>M</td>
+      <td>10:00-19:00</td>
+      <td>Midday</td>
+      <td>Thu, Fri</td>
+      <td>5</td>
+      <td>100.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>AG-025</td>
+      <td>Agent 25</td>
+      <td>M</td>
+      <td>08:00-17:00</td>
+      <td>Morning</td>
+      <td></td>
+      <td>5</td>
+      <td>100.0</td>
+      <td>100.0</td>
+    </tr>
+  </tbody>
+</table>
+    </div></body></html>
