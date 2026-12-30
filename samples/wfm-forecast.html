@@ -1,0 +1,460 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Classical vs ML Forecast Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:#f6f8fb; color:#1c2536; margin:0; padding:24px; }
+  .wrap { max-width:1180px; margin:0 auto; background:#fff; border-radius:12px; box-shadow:0 4px 20px rgba(15,23,42,.08); padding:28px 32px; }
+  h1 { margin:0 0 6px 0; font-size:24px; color:#0f2942; }
+  h2 { margin:26px 0 10px 0; font-size:17px; color:#0f2942; border-bottom:2px solid #e2e8f0; padding-bottom:6px; }
+  .sub { color:#526075; font-size:13px; margin-bottom:18px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:12px; margin:16px 0 22px 0; }
+  .kpi { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px 14px; }
+  .kpi .lbl { font-size:11px; text-transform:uppercase; letter-spacing:.5px; color:#64748b; }
+  .kpi .val { font-size:21px; font-weight:700; color:#0f2942; margin-top:4px; }
+  table { border-collapse:collapse; width:100%; font-size:12.5px; margin-top:8px; }
+  th { background:#0f2942; color:#fff; text-align:left; padding:8px 10px; }
+  td { border-bottom:1px solid #e2e8f0; padding:7px 10px; }
+  tr:nth-child(even) td { background:#f8fafc; }
+  .badge-high { background:#fee2e2; color:#991b1b; padding:2px 8px; border-radius:12px; font-weight:600; font-size:11px; }
+  .badge-ok { background:#dcfce7; color:#166534; padding:2px 8px; border-radius:12px; font-weight:600; font-size:11px; }
+</style>
+</head>
+    <body><div class="wrap">
+      <h1>Classical vs. Machine Learning Forecast Analysis — WFM_ALL</h1>
+      <div class="sub">GSM / Telecom Carrier • Riyadh, Saudi Arabia • Selected Model: <b>Classical: Holt-Winters ETS (Damped)</b></div>
+      <div class="kpis"><div class="kpi"><div class="lbl">Selected Model</div><div class="val">Classical: Holt-Winters ETS (Damped)</div></div><div class="kpi"><div class="lbl">Best Classical WAPE</div><div class="val">5.70%</div></div><div class="kpi"><div class="lbl">Best ML WAPE</div><div class="val">6.03%</div></div><div class="kpi"><div class="lbl">Holdout Window</div><div class="val">7 days</div></div><div class="kpi"><div class="lbl">Forecast Total Vol</div><div class="val">547,481</div></div><div class="kpi"><div class="lbl">Peak Gross Agents</div><div class="val">917</div></div></div>
+      <h2>1. Volume Leaderboard — Classic V3.3 (Fixed) vs. Remediated ML</h2>
+      <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model</th>
+      <th>Family</th>
+      <th>WAPE_%</th>
+      <th>WAPE_95CI</th>
+      <th>MAPE_%</th>
+      <th>MAE</th>
+      <th>RMSE</th>
+      <th>Bias_%</th>
+      <th>vs_Classic_ΔWAPE</th>
+      <th>DM_p_value</th>
+      <th>Verdict</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Classical: Holt-Winters ETS (Damped)</td>
+      <td>Classical</td>
+      <td>5.70</td>
+      <td>[2.3%, 8.4%]</td>
+      <td>4.92</td>
+      <td>3667.7</td>
+      <td>5278.7</td>
+      <td>-4.55</td>
+      <td>-1.07</td>
+      <td>0.6253</td>
+      <td>Lower WAPE (Within Noise)</td>
+    </tr>
+    <tr>
+      <td>ML: Hybrid ETS + OOS Calendar Ridge</td>
+      <td>Machine Learning</td>
+      <td>6.03</td>
+      <td>[2.2%, 8.8%]</td>
+      <td>5.36</td>
+      <td>3885.6</td>
+      <td>5463.1</td>
+      <td>-4.96</td>
+      <td>-0.74</td>
+      <td>0.7247</td>
+      <td>Lower WAPE (Within Noise)</td>
+    </tr>
+    <tr>
+      <td>ML: Hybrid ETS + Early-Stopped HistGBDT</td>
+      <td>Machine Learning</td>
+      <td>6.54</td>
+      <td>[1.3%, 9.7%]</td>
+      <td>5.63</td>
+      <td>4213.0</td>
+      <td>6201.4</td>
+      <td>-6.47</td>
+      <td>-0.23</td>
+      <td>0.9241</td>
+      <td>Lower WAPE (Within Noise)</td>
+    </tr>
+    <tr>
+      <td>Classic V3.3 Ref-Days (Fixed)</td>
+      <td>Classical</td>
+      <td>6.77</td>
+      <td>[4.7%, 8.1%]</td>
+      <td>6.62</td>
+      <td>4358.3</td>
+      <td>4908.9</td>
+      <td>1.33</td>
+      <td>0.00</td>
+      <td>1.0000</td>
+      <td>Incumbent (Classic V3.3)</td>
+    </tr>
+  </tbody>
+</table>
+      <h2>2. AHT (sec) Forecast Leaderboard</h2>
+      <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Metric</th>
+      <th>Model</th>
+      <th>Family</th>
+      <th>WAPE_%</th>
+      <th>MAPE_%</th>
+      <th>MAE</th>
+      <th>RMSE</th>
+      <th>Bias_%</th>
+      <th>vs_Classic_ΔWAPE</th>
+      <th>DM_p_value</th>
+      <th>Verdict</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>AHT (sec)</td>
+      <td>ML: Calendar Ridge</td>
+      <td>Machine Learning</td>
+      <td>2.59</td>
+      <td>2.65</td>
+      <td>8.882</td>
+      <td>11.517</td>
+      <td>0.86</td>
+      <td>-0.47</td>
+      <td>0.0000</td>
+      <td>ML Wins (p&lt;0.05)</td>
+    </tr>
+    <tr>
+      <td>AHT (sec)</td>
+      <td>Classic V3.3 Ref-Pool AHT</td>
+      <td>Classical</td>
+      <td>3.06</td>
+      <td>3.12</td>
+      <td>10.505</td>
+      <td>12.904</td>
+      <td>0.84</td>
+      <td>0.00</td>
+      <td>1.0000</td>
+      <td>Incumbent (Classic V3.3)</td>
+    </tr>
+    <tr>
+      <td>AHT (sec)</td>
+      <td>ML: Calendar HistGBDT</td>
+      <td>Machine Learning</td>
+      <td>3.14</td>
+      <td>3.20</td>
+      <td>10.797</td>
+      <td>13.084</td>
+      <td>1.03</td>
+      <td>0.08</td>
+      <td>0.5586</td>
+      <td>Classic Wins</td>
+    </tr>
+  </tbody>
+</table>
+      <h2>3. Shrinkage % Forecast Leaderboard</h2>
+      <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Metric</th>
+      <th>Model</th>
+      <th>Family</th>
+      <th>WAPE_%</th>
+      <th>MAPE_%</th>
+      <th>MAE</th>
+      <th>RMSE</th>
+      <th>Bias_%</th>
+      <th>vs_Classic_ΔWAPE</th>
+      <th>DM_p_value</th>
+      <th>Verdict</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Shrinkage %</td>
+      <td>Classic V3.3 DOW-Interval Median</td>
+      <td>Classical</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.000</td>
+      <td>0.000</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>1.0000</td>
+      <td>Incumbent (Classic V3.3)</td>
+    </tr>
+    <tr>
+      <td>Shrinkage %</td>
+      <td>ML: Logit-HistGBDT</td>
+      <td>Machine Learning</td>
+      <td>1.00</td>
+      <td>1.00</td>
+      <td>0.001</td>
+      <td>0.002</td>
+      <td>-0.58</td>
+      <td>1.00</td>
+      <td>0.0002</td>
+      <td>Classic Wins</td>
+    </tr>
+    <tr>
+      <td>Shrinkage %</td>
+      <td>ML: Logit-Ridge</td>
+      <td>Machine Learning</td>
+      <td>1.67</td>
+      <td>1.67</td>
+      <td>0.002</td>
+      <td>0.003</td>
+      <td>-0.72</td>
+      <td>1.67</td>
+      <td>0.0000</td>
+      <td>Classic Wins</td>
+    </tr>
+  </tbody>
+</table>
+      <h2>4. Concurrency Forecast Leaderboard (Chat / Digital Queues Only)</h2>
+      <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Metric</th>
+      <th>Model</th>
+      <th>Family</th>
+      <th>WAPE_%</th>
+      <th>MAE</th>
+      <th>RMSE</th>
+      <th>Bias_%</th>
+      <th>vs_Classic_ΔWAPE</th>
+      <th>DM_p_value</th>
+      <th>Verdict</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Concurrency (Voice)</td>
+      <td>Voice Hard-Locked (1.00)</td>
+      <td>Policy</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>1.0</td>
+      <td>Voice Queue — Locked 1.00</td>
+    </tr>
+  </tbody>
+</table>
+      <h2>Out-of-Sample Holdout Comparison (Actual vs. Models)</h2>
+      <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Date</th>
+      <th>Actual</th>
+      <th>Classic V3.3 Ref-Days (Fixed)</th>
+      <th>Classical: Holt-Winters ETS (Damped)</th>
+      <th>ML: Hybrid ETS + OOS Calendar Ridge</th>
+      <th>ML: Hybrid ETS + Early-Stopped HistGBDT</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2026-10-20</td>
+      <td>70254.0</td>
+      <td>76363.1</td>
+      <td>69107.9</td>
+      <td>69247.7</td>
+      <td>68890.3</td>
+    </tr>
+    <tr>
+      <td>2026-10-21</td>
+      <td>66743.0</td>
+      <td>71847.2</td>
+      <td>65076.6</td>
+      <td>63609.4</td>
+      <td>62651.5</td>
+    </tr>
+    <tr>
+      <td>2026-10-22</td>
+      <td>63647.0</td>
+      <td>64662.9</td>
+      <td>66239.4</td>
+      <td>62728.4</td>
+      <td>63814.3</td>
+    </tr>
+    <tr>
+      <td>2026-10-23</td>
+      <td>38821.0</td>
+      <td>40773.1</td>
+      <td>38292.9</td>
+      <td>40047.1</td>
+      <td>38075.2</td>
+    </tr>
+    <tr>
+      <td>2026-10-24</td>
+      <td>49174.0</td>
+      <td>53246.2</td>
+      <td>48581.2</td>
+      <td>50377.0</td>
+      <td>48363.5</td>
+    </tr>
+    <tr>
+      <td>2026-10-25</td>
+      <td>81704.0</td>
+      <td>73480.2</td>
+      <td>72505.7</td>
+      <td>71761.2</td>
+      <td>70080.6</td>
+    </tr>
+    <tr>
+      <td>2026-10-26</td>
+      <td>80355.0</td>
+      <td>76324.2</td>
+      <td>70405.0</td>
+      <td>70586.1</td>
+      <td>69666.0</td>
+    </tr>
+  </tbody>
+</table>
+      <h2>Future Daily Forecast Across All 5 Models</h2>
+      <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Date</th>
+      <th>DayClass</th>
+      <th>Classic V3.3 Ref-Days (Fixed)</th>
+      <th>Classical: Holt-Winters ETS (Damped)</th>
+      <th>ML: Hybrid ETS + OOS Calendar Ridge</th>
+      <th>ML: Hybrid ETS + Early-Stopped HistGBDT</th>
+      <th>Winner_P80</th>
+      <th>Winner_P90</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2026-10-27</td>
+      <td>salary</td>
+      <td>103026.1</td>
+      <td>78947.9</td>
+      <td>97440.0</td>
+      <td>87661.8</td>
+      <td>89736.0</td>
+      <td>93085.5</td>
+    </tr>
+    <tr>
+      <td>2026-10-28</td>
+      <td>normal</td>
+      <td>71088.6</td>
+      <td>74991.9</td>
+      <td>76957.4</td>
+      <td>83705.9</td>
+      <td>83189.9</td>
+      <td>84939.5</td>
+    </tr>
+    <tr>
+      <td>2026-10-29</td>
+      <td>normal</td>
+      <td>64897.7</td>
+      <td>75620.0</td>
+      <td>74736.5</td>
+      <td>76968.8</td>
+      <td>83886.6</td>
+      <td>85650.8</td>
+    </tr>
+    <tr>
+      <td>2026-10-30</td>
+      <td>normal</td>
+      <td>40248.3</td>
+      <td>47894.2</td>
+      <td>51306.2</td>
+      <td>48898.1</td>
+      <td>53129.9</td>
+      <td>54247.3</td>
+    </tr>
+    <tr>
+      <td>2026-10-31</td>
+      <td>normal</td>
+      <td>51964.3</td>
+      <td>58066.3</td>
+      <td>60931.4</td>
+      <td>59179.3</td>
+      <td>64414.0</td>
+      <td>65768.7</td>
+    </tr>
+    <tr>
+      <td>2026-11-01</td>
+      <td>billing_wd</td>
+      <td>82554.1</td>
+      <td>82568.2</td>
+      <td>79656.1</td>
+      <td>83398.3</td>
+      <td>93851.0</td>
+      <td>97354.2</td>
+    </tr>
+    <tr>
+      <td>2026-11-02</td>
+      <td>billing_wd</td>
+      <td>74906.9</td>
+      <td>80355.0</td>
+      <td>77908.4</td>
+      <td>80057.3</td>
+      <td>91335.3</td>
+      <td>94744.6</td>
+    </tr>
+  </tbody>
+</table>
+      <h2>AI & Regional Event Adjustments Applied</h2>
+      <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>event_date</th>
+      <th>event_name</th>
+      <th>category</th>
+      <th>impact_pct</th>
+      <th>affected_window</th>
+      <th>confidence</th>
+      <th>source</th>
+      <th>rationale</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2026-10-27</td>
+      <td>KSA Monthly Salary Payday Window</td>
+      <td>Payday_Billing</td>
+      <td>18.0</td>
+      <td>All Day</td>
+      <td>High</td>
+      <td>Deterministic_Baseline</td>
+      <td>KSA public/private salary disbursement on 27th drives billing, recharge, and booking surges.</td>
+    </tr>
+    <tr>
+      <td>2026-10-28</td>
+      <td>KSA Monthly Salary Payday Window</td>
+      <td>Payday_Billing</td>
+      <td>18.0</td>
+      <td>All Day</td>
+      <td>High</td>
+      <td>Deterministic_Baseline</td>
+      <td>KSA public/private salary disbursement on 27th drives billing, recharge, and booking surges.</td>
+    </tr>
+    <tr>
+      <td>2026-11-01</td>
+      <td>Monthly Billing Cycle &amp; Invoice Release</td>
+      <td>Industry_Cycle</td>
+      <td>22.0</td>
+      <td>09:00-18:00</td>
+      <td>High</td>
+      <td>Deterministic_Baseline</td>
+      <td>Postpaid invoice generation triggers bill inquiry, payment, and plan-change spikes.</td>
+    </tr>
+    <tr>
+      <td>2026-11-02</td>
+      <td>Monthly Billing Cycle &amp; Invoice Release</td>
+      <td>Industry_Cycle</td>
+      <td>22.0</td>
+      <td>09:00-18:00</td>
+      <td>High</td>
+      <td>Deterministic_Baseline</td>
+      <td>Postpaid invoice generation triggers bill inquiry, payment, and plan-change spikes.</td>
+    </tr>
+  </tbody>
+</table>
+    </div></body></html>
