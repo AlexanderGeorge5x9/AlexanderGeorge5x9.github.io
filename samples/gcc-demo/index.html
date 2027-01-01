@@ -5,24 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>B2B Mobile Catalog &amp; WhatsApp RFQ Preview</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
 
     :root {
-      --bg: #09090b;
-      --surface: #121216;
-      --surface-2: #18181d;
-      --border: #27272a;
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
-      --accent: #dc2626;
-      --accent-soft: rgba(220, 38, 38, 0.16);
-      --accent-border: rgba(220, 38, 38, 0.42);
-      --accent-grad-end: #991b1b;
-      --wa: #059669;
-      --wa-hover: #10b981;
-      --gold: #fbbf24;
-      --gold-bg: rgba(245, 158, 11, 0.12);
-      --gold-border: rgba(245, 158, 11, 0.34);
+      --bg: #0F141C;
+      --surface: #161D29;
+      --surface-2: #1D2636;
+      --border: #263142;
+      --text: #DCE2EA;
+      --muted: #94A3B8;
+      --accent: #4A7BC7;
+      --accent-soft: rgba(74, 123, 199, 0.14);
+      --accent-border: rgba(74, 123, 199, 0.36);
+      --accent-grad-end: #335C9E;
+      --wa: #3B8266;
+      --wa-hover: #4E9A76;
+      --gold: #D4794A;
+      --gold-bg: rgba(212, 121, 74, 0.12);
+      --gold-border: rgba(212, 121, 74, 0.34);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,8 +34,8 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    html[dir="rtl"] body { font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif; }
-    html[dir="ltr"] body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    html[dir="rtl"] body { font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif; letter-spacing: 0; }
+    html[dir="ltr"] body { font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
 
     .container {
       width: 100%;
@@ -430,6 +430,15 @@
       border-top: 1px solid #1f1f24;
       padding-top: 12px;
     }
+  
+    /* Phoenix Option C Precision Overrides */
+    .navbar { background: rgba(15, 20, 28, 0.94) !important; border-bottom: 1px solid #263142 !important; }
+    .brand-icon { border-radius: 4px !important; background: #1D2636 !important; border: 1px solid #4A7BC7 !important; color: #CBD5E1 !important; box-shadow: none !important; }
+    .btn-lang { border-radius: 4px !important; border-color: #263142 !important; background: #161D29 !important; color: #DCE2EA !important; }
+    .btn-rfq, .card, .hero, .search-box, .pill, .cat-btn, .product-card, .modal-box, button, input, select { border-radius: 4px !important; }
+    .price, .sku, .qty, .badge, .stat-val { font-family: 'IBM Plex Mono', monospace !important; font-variant-numeric: tabular-nums !important; }
+    html[dir="rtl"] * { letter-spacing: 0 !important; }
+
   </style>
 </head>
 <body>
